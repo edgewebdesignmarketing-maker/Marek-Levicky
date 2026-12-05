@@ -9,7 +9,8 @@
   --c-smoke:        #F2EFEA;               /* smoky off-white: body text, secondary CTA */
   --c-smoke-dim:    #BDB6AC;               /* captions on dark (AA on ink) */
   --c-line:         rgba(242, 239, 234, .16);
-  --scrim:          20, 18, 16;            /* rgb of --c-ink for photo scrim */
+  --scrim:          20, 18, 16;            /* rgb of --c-ink for photo tint */
+  --tint:           .42;                   /* photo tint strength (0–1) */
 
   /* type */
   --f-display: "Anton", "Arial Narrow", Impact, sans-serif;
@@ -99,23 +100,14 @@ a { color: inherit; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 70% 50%;
-  filter: saturate(.75);
+  object-position: 30% 50%;
 }
-.hero::before { /* legibility scrim, darker where the text sits */
+.hero::before { /* light, even tint — no heavy shadow */
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(90deg,
-      rgba(var(--scrim), .90) 0%,
-      rgba(var(--scrim), .70) 45%,
-      rgba(var(--scrim), .30) 100%),
-    linear-gradient(0deg, rgba(var(--scrim), .75) 0%, rgba(var(--scrim), 0) 40%);
-}
-@media (max-width: 767px) {
-  .hero::before { background: rgba(var(--scrim), .84); }
+  background: rgba(var(--scrim), var(--tint));
 }
 
 /* header row: 5 (location) left, 6 (name) right */
@@ -137,6 +129,7 @@ a { color: inherit; }
   text-transform: uppercase;
   color: var(--c-smoke);
 }
+.loc, .brand { text-shadow: 0 1px 2px rgba(var(--scrim), .45); } /* small text over light wall/sky */
 .loc::before {
   content: "";
   width: var(--s-4);
@@ -161,6 +154,7 @@ a { color: inherit; }
   .brand { font-size: var(--t-lg); }
 }
 
+.hero__body > .grid:first-child { flex: 1; align-content: center; }
 .hero__body {
   flex: 1;
   display: flex;
