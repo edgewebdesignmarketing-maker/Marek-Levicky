@@ -23,7 +23,7 @@
   --t-md:   1.125rem;   /* 18 */
   --t-lg:   1.5rem;     /* 24 */
   --t-xl:   2rem;       /* 32 */
-  --t-h1:   clamp(2.5rem, 8.4vw, 8rem); /* 40 → 128 */
+  --t-h1:   clamp(3.5rem, 10vw, 8rem); /* 56 → 128 */
 
   /* spacing — 8pt only */
   --s-1: 4px;  --s-2: 8px;  --s-3: 16px; --s-4: 24px; --s-5: 32px;
@@ -33,7 +33,7 @@
   --max-w:  1280px;
   --gutter: 16px;
   --margin: 20px;
-  --radius: 2px;
+  --radius: 8px;
   --ease:   cubic-bezier(.2, .7, .2, 1);
 }
 
@@ -52,9 +52,7 @@ body {
   font-size: var(--t-base);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  padding-bottom: 80px; /* room for sticky call bar on mobile */
 }
-@media (min-width: 768px) { body { padding-bottom: 0; } }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 
@@ -89,9 +87,7 @@ a { color: inherit; }
   flex-direction: column;
   overflow: hidden;
 }
-@media (max-width: 1023px) { .hero { min-height: calc(100svh - 80px); } }
-@media (min-width: 768px) and (max-width: 1023px) { .hero { min-height: 100svh; } }
-@media (min-width: 1024px) { .hero { min-height: 100svh; } }
+.hero { min-height: 100svh; }
 
 .hero__media {
   position: absolute;
@@ -100,8 +96,9 @@ a { color: inherit; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 30% 50%;
+  object-position: 64% 50%; /* phones: the clinker wall, not the door */
 }
+@media (min-width: 768px) { .hero__media { object-position: 30% 50%; } }
 .hero::before { /* light, even tint — no heavy shadow */
   content: "";
   position: absolute;
@@ -112,9 +109,12 @@ a { color: inherit; }
 
 /* header row: 5 (location) left, 6 (name) right */
 .topbar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 1;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: var(--s-3);
   padding-block: var(--s-4);
 }
@@ -154,17 +154,20 @@ a { color: inherit; }
   .brand { font-size: var(--t-lg); }
 }
 
-.hero__body > .grid:first-child { flex: 1; align-content: center; }
+.hero__head { flex: 1; display: flex; flex-direction: column; }
+.hero__loc  { flex: 1; display: flex; align-items: center; min-height: 160px; }
+@media (min-width: 768px) { .hero__loc { min-height: var(--s-9); } }
+.hero__spacer { flex: 1; }
 .hero__body {
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: var(--s-5);
-  padding-block: var(--s-5) var(--s-6);
+  padding-block: 0 var(--s-6);
 }
 @media (min-width: 1024px) {
-  .hero__body { padding-block: var(--s-6) var(--s-7); }
+  .hero__body { padding-block: 0 var(--s-8); }
 }
 
 /* 1 — H1 */
@@ -268,27 +271,15 @@ a { color: inherit; }
 .btn:active { transform: translateY(1px); }
 
 /* hero call button lives in the sticky bar on phones */
-.actions .btn--primary { display: none; }
+.actions .btn { width: 100%; }
 @media (min-width: 768px) {
-  .actions .btn--primary { display: inline-flex; }
+  .actions .btn { width: auto; }
 }
-.actions .btn--secondary { width: 100%; }
+.lede--full { display: none; }
 @media (min-width: 768px) {
-  .actions .btn--secondary { width: auto; }
+  .lede--short { display: none; }
+  .lede--full  { display: block; }
 }
-
-/* ---------- sticky call bar (mobile) ---------- */
-.callbar {
-  position: fixed;
-  inset: auto 0 0 0;
-  z-index: 10;
-  padding: var(--s-3) var(--margin);
-  padding-bottom: calc(var(--s-3) + env(safe-area-inset-bottom));
-  background: var(--c-ink);
-  border-top: 1px solid var(--c-line);
-}
-.callbar .btn { width: 100%; }
-@media (min-width: 768px) { .callbar { display: none; } }
 
 /* ---------- GALLERY ---------- */
 .gallery { padding-block: var(--s-8); border-top: 1px solid var(--c-line); }
