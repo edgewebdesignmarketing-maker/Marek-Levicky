@@ -344,3 +344,11 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn::before { transition: none; }
 }
+
+/* ---------- phones: keep description + buttons close under the H1 ---------- */
+@media (max-width: 767px) {
+  .hero__body   { justify-content: flex-start; gap: var(--s-5); }
+  .hero__head   { flex: none; }
+  .hero__loc    { flex: none; min-height: 160px; }
+  .hero__spacer { display: none; }
+}
